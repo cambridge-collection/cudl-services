@@ -95,7 +95,10 @@ export function delegateToExternalHTML(options: {
       `Invalid resourceExtensions: ${resourceExtensions.join(', ')}`
     );
   }
-  const resourceContentTypeWhitelist = contentTypes(..._resourceExtensions);
+  const resourceContentTypeWhitelist = [
+    ...contentTypes(..._resourceExtensions),
+    'text/javascript',
+  ];
   const resourcePath = `/resources/:path(*.(${resourceExtensions.join('|')}))`;
 
   const htmlEndpoint = ExternalResourceDelegator.create({
